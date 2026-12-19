@@ -14,7 +14,6 @@ vim.opt.runtimepath:prepend(lazypath)
 local spec = {
   { import = "user.plugins.appearance" },
   { import = "user.plugins.common" },
-  { import = "user.plugins.debug" },
   { import = "user.plugins.edit" },
   { import = "user.plugins.external" },
   { import = "user.plugins.git" },
