@@ -23,6 +23,7 @@ return {
   "kyazdani42/nvim-tree.lua",
   dependencies = { "echasnovski/mini.icons" },
   cmd = { "NvimTreeToggle" },
+  event = { "SessionLoadPost" },
   init = function()
     map("n", "<C-f>", "<cmd>NvimTreeToggle<CR>", { silent = true })
   end,

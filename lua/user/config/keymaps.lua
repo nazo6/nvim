@@ -33,7 +33,7 @@ map("n", "<leader>f", function()
   vim.ui.open(cwd)
 end, { desc = "Open cwd" })
 
-map("n", "<leader>re", "<cmd>Restart<CR>", { desc = "Restart neovim" })
+map("n", "<leader>re", "<cmd>restart<CR>", { desc = "Restart neovim" })
 
 -- inspired by term-edit.nvim, simple version
 vim.api.nvim_create_autocmd("TermOpen", {
