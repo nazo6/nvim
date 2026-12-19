@@ -1,16 +1,18 @@
-local filename = vim.fn.fnamemodify(vim.fn.bufname(), ":t")
+local function crates(method)
+  return function()
+    require("crates")[method]()
+  end
+end
 
-if filename == "Cargo.toml" then
-  map("n", "ct", ":lua require('crates').toggle()<cr>", { buffer = true })
-  map("n", "cr", ":lua require('crates').reload()<cr>", { buffer = true })
+if vim.fn.expand "%:t" == "Cargo.toml" then
+  map("n", "ct", crates "toggle", { buf = 0 })
+  map("n", "cr", crates "reload", { buf = 0 })
 
-  map("n", "cv", ":lua require('crates').show_versions_popup()<cr>", { buffer = true })
-  map("n", "cf", ":lua require('crates').show_features_popup()<cr>", { buffer = true })
+  map("n", "cv", crates "show_versions_popup", { buf = 0 })
+  map("n", "cf", crates "show_features_popup", { buf = 0 })
 
-  map("n", "cu", ":lua require('crates').update_crate()<cr>", { buffer = true })
-  map("n", "cu", ":lua require('crates').update_crates()<cr>", { buffer = true })
-  map("n", "ca", ":lua require('crates').update_all_crates()<cr>", { buffer = true })
-  map("n", "cU", ":lua require('crates').upgrade_crate()<cr>", { buffer = true })
-  map("n", "cU", ":lua require('crates').upgrade_crates()<cr>", { buffer = true })
-  map("n", "cA", ":lua require('crates').upgrade_all_crates()<cr>", { buffer = true })
+  map("n", "cu", crates "update_crates", { buf = 0 })
+  map("n", "ca", crates "update_all_crates", { buf = 0 })
+  map("n", "cU", crates "upgrade_crates", { buf = 0 })
+  map("n", "cA", crates "upgrade_all_crates", { buf = 0 })
 end

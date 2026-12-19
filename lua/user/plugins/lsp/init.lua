@@ -25,16 +25,14 @@ return Args.feature.vscode and {}
       end,
     },
     {
-      {
-        "antosha417/nvim-lsp-file-operations",
-        dependencies = {
-          "nvim-lua/plenary.nvim",
-          "nvim-tree/nvim-tree.lua",
-        },
-        event = "LspAttach",
-        config = function()
-          require("lsp-file-operations").setup()
-        end,
+      "antosha417/nvim-lsp-file-operations",
+      dependencies = {
+        "nvim-lua/plenary.nvim",
+        "nvim-tree/nvim-tree.lua",
       },
+      event = "LspAttach",
+      config = function()
+        require("lsp-file-operations").setup()
+      end,
     },
   }

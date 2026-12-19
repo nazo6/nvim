@@ -3,7 +3,7 @@ local node_or_deno = require("user.shared.lsp-selector.web").judge
 
 local deno_client = nil
 
--- HACK: Overrides vim.uri_to_bufnr to handle deno:/ protocol.
+-- HACK: Overrides vim.uri.to_buf to handle deno:/ protocol.
 -- For default lsp handler, lspconfig automatically sets this handler,
 -- but if LSP methods is called from other places (ex: glance.nvim), this does not work.
 
@@ -37,17 +37,18 @@ local function virtual_text_document_handler(bufnr, res, client)
 end
 
 return create_setup(function()
-  local uri_to_bufnr_orig = vim.uri_to_bufnr
+  local uri_to_buf_orig = vim.uri.to_buf
 
-  vim.uri_to_bufnr = function(uri)
-    local buf = uri_to_bufnr_orig(uri)
+  vim.uri.to_buf = function(uri)
+    local buf = uri_to_buf_orig(uri)
+    local uri_str = type(uri) == "string" and uri or tostring(uri)
 
-    if uri:match "^deno:" then
+    if uri_str:match "^deno:" then
       local client = get_deno_client()
       if client ~= nil then
         local params = {
           textDocument = {
-            uri = uri,
+            uri = uri_str,
           },
         }
         local result = client:request_sync("deno/virtualTextDocument", params)

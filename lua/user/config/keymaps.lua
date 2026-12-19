@@ -13,8 +13,12 @@ map("n", "<A-s>", "<C-w><C-s>")
 map({ "n", "x" }, "c", [["_c]])
 map({ "n", "x" }, "d", [["_d]])
 
-map("n", "<leader>dp", "<cmd>lua vim.diagnostic.goto_prev()<CR>")
-map("n", "<leader>dn", "<cmd>lua vim.diagnostic.goto_next()<CR>")
+map("n", "<leader>dp", function()
+  vim.diagnostic.jump { count = -1, float = true }
+end, { desc = "Previous diagnostic" })
+map("n", "<leader>dn", function()
+  vim.diagnostic.jump { count = 1, float = true }
+end, { desc = "Next diagnostic" })
 
 -- action
 map("n", "<leader>q", "<cmd>q<CR>", { desc = "Exit neovim" })

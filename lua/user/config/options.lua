@@ -46,7 +46,6 @@ end
 opt.undofile = true
 
 opt.confirm = true
-opt.autoread = true
 opt.fileformat = "unix"
 opt.fileformats = "unix,dos"
 
@@ -59,9 +58,9 @@ opt.numberwidth = 3
 opt.foldcolumn = "1"
 opt.foldlevel = 99
 opt.foldlevelstart = 99
-opt.foldenable = true
 opt.fillchars = {
   eob = " ",
+  diff = " ",
   fold = " ",
   foldopen = "",
   foldsep = " ",
@@ -72,7 +71,15 @@ opt.updatetime = 300
 
 opt.exrc = true
 
-vim.cmd [[autocmd BufWinEnter * if &filetype == 'help' | wincmd L | endif]]
+vim.api.nvim_create_autocmd("BufWinEnter", {
+  group = vim.api.nvim_create_augroup("user_help_window", { clear = true }),
+  pattern = "*",
+  callback = function()
+    if vim.bo.filetype == "help" then
+      vim.cmd "wincmd L"
+    end
+  end,
+})
 
 if require("user.shared.utils.system").is_msys2 then
   vim.opt.shell = vim.o.shell:gsub("\\", "/")
@@ -91,9 +98,7 @@ opt.shiftwidth = 2
 opt.expandtab = true
 
 -- Appearance
-if vim.fn.has "termguicolors" == 1 then
-  opt.termguicolors = true
-end
+opt.termguicolors = true
 
 if not Args.feature.vscode then
   opt.cmdheight = 0
@@ -109,7 +114,6 @@ opt.signcolumn = "yes"
 opt.cursorline = true
 opt.sidescrolloff = 16
 opt.list = true
-opt.fillchars:append { diff = " " }
 
 opt.winblend = 15
 opt.pumblend = 15
@@ -136,7 +140,7 @@ vim.api.nvim_create_autocmd("TermClose", {
       callback = function()
         vim.cmd "stopinsert"
       end,
-      buffer = ctx.buf,
+      buf = ctx.buf,
     })
   end,
   nested = true,

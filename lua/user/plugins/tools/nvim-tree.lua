@@ -4,8 +4,7 @@ local function on_attach(bufnr)
   local function opts(desc)
     return {
       desc = "nvim-tree: " .. desc,
-      buffer = bufnr,
-      noremap = true,
+      buf = bufnr,
       silent = true,
       nowait = true,
     }
@@ -20,7 +19,7 @@ local function on_attach(bufnr)
 end
 
 return {
-  "kyazdani42/nvim-tree.lua",
+  "nvim-tree/nvim-tree.lua",
   dependencies = { "echasnovski/mini.icons" },
   cmd = { "NvimTreeToggle" },
   event = { "SessionLoadPost" },

@@ -1,11 +1,15 @@
-local filename = vim.fn.fnamemodify(vim.fn.bufname(), ":t")
+local function package_info(method)
+  return function()
+    require("package-info")[method]()
+  end
+end
 
-if filename == "package.json" then
-  map("n", "<leader>ns", ":lua require('package-info').show()<CR>", { buffer = true })
-  map("n", "<leader>nc", ":lua require('package-info').hide()<CR>", { buffer = true })
-  map("n", "<leader>nu", ":lua require('package-info').update()<CR>", { buffer = true })
-  map("n", "<leader>nd", ":lua require('package-info').delete()<CR>", { buffer = true })
-  map("n", "<leader>ni", ":lua require('package-info').install()<CR>", { buffer = true })
-  map("n", "<leader>nr", ":lua require('package-info').reinstall()<CR>", { buffer = true })
-  map("n", "<leader>np", ":lua require('package-info').change_version()<CR>", { buffer = true })
+if vim.fn.expand "%:t" == "package.json" then
+  map("n", "<leader>ns", package_info "show", { buf = 0 })
+  map("n", "<leader>nc", package_info "hide", { buf = 0 })
+  map("n", "<leader>nu", package_info "update", { buf = 0 })
+  map("n", "<leader>nd", package_info "delete", { buf = 0 })
+  map("n", "<leader>ni", package_info "install", { buf = 0 })
+  map("n", "<leader>nr", package_info "reinstall", { buf = 0 })
+  map("n", "<leader>np", package_info "change_version", { buf = 0 })
 end

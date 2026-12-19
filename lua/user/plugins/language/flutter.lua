@@ -24,7 +24,7 @@ return {
       once = true,
       pattern = { "dart", "flutterToolsOutline" },
       callback = function()
-        map("n", "<leader>o", "<cmd>FlutterOutlineToggle<CR>", { buffer = true })
+        map("n", "<leader>o", "<cmd>FlutterOutlineToggle<CR>", { buf = 0 })
       end,
     })
   end,

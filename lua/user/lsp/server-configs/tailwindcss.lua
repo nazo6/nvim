@@ -1,6 +1,6 @@
 local create_setup = require("user.lsp.config-builder").create_setup
 
-local filetypes = vim.lsp.config.tailwindcss.filetypes
+local filetypes = vim.deepcopy(vim.lsp.config.tailwindcss.filetypes)
 table.insert(filetypes, "rust")
 
 return create_setup {
@@ -50,7 +50,7 @@ return create_setup {
       "n",
       "<leader>tt",
       "<cmd>Telescope tailwind css<CR>",
-      { buffer = bufnr, desc = "[telescope] Tailwind" }
+      { buf = bufnr, desc = "[telescope] Tailwind" }
     )
   end,
 }

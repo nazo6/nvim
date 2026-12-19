@@ -23,5 +23,5 @@ if should_profile ~= nil then
       prof.start "*"
     end
   end
-  vim.api.nvim_set_keymap("n", "<f1>", "", { callback = toggle_profile })
+  vim.keymap.set("n", "<F1>", toggle_profile)
 end

@@ -6,7 +6,7 @@ local my_utils = {
       ---@param enabled insx.Enabled
       ---@param ctx insx.Context
       enabled = function(enabled, ctx)
-        return not (vim.tbl_contains(filetypes, ctx.filetype)) and enabled(ctx)
+        return not (vim.list_contains(filetypes, ctx.filetype)) and enabled(ctx)
       end,
     }
   end,

@@ -3,7 +3,7 @@ return {
     local default_setup = require("user.lsp.config-builder").default_setup
 
     local function setup_server(server_name)
-      if vim.tbl_contains(Args.lsp.disabled_servers, server_name) then
+      if vim.list_contains(Args.lsp.disabled_servers, server_name) then
         return
       end
 

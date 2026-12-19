@@ -158,8 +158,7 @@ end)
 
 M.lsp = component(function()
   local c = palette.get()
-  local get_clients = vim.lsp.get_clients or vim.lsp.get_active_clients
-  local clients = get_clients { bufnr = vim.api.nvim_get_current_buf() }
+  local clients = vim.lsp.get_clients { bufnr = vim.api.nvim_get_current_buf() }
   local names = {}
   for _, client in ipairs(clients) do
     if client.name ~= "copilot" then
