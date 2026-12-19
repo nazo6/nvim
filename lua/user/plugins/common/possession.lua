@@ -27,7 +27,7 @@ return {
         nvim_tree = true,
         close_windows = {
           match = {
-            filetype = { "no-neck-pain", "OverseerList", "codecompanion" },
+            filetype = { "OverseerList", "codecompanion" },
             buftype = { "terminal" },
           },
           preserve_layout = false,

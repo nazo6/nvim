@@ -82,11 +82,6 @@ local extensions = {
       lualine_a = { components.explorer_inactive_winbar },
     },
   },
-  {
-    filetypes = { "no-neck-pain" },
-    winbar = {},
-    inactive_winbar = {},
-  },
 }
 
 require("lualine").setup {
