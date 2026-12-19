@@ -55,4 +55,22 @@ require("lazy").setup(spec, {
   },
 })
 
+-- vimdoc-ja tracks generated doc/tags-ja in git, while lazy.nvim runs :helptags
+-- after updates. The regenerated file differs from the committed one and blocks
+-- future updates as a local change, so reset it before update operations.
+vim.api.nvim_create_autocmd("User", {
+  pattern = { "LazyUpdatePre", "LazySyncPre", "LazyRestorePre", "LazyCheckPre" },
+  group = vim.api.nvim_create_augroup("lazy_vimdoc_ja_tags", { clear = true }),
+  callback = function()
+    local dir = vim.fn.stdpath "data" .. "/lazy/vimdoc-ja"
+    if vim.fn.isdirectory(dir) ~= 1 then
+      return
+    end
+    local output = vim.fn.system { "git", "-C", dir, "checkout", "--", "doc/tags-ja" }
+    if vim.v.shell_error ~= 0 then
+      vim.notify("Failed to reset vimdoc-ja doc/tags-ja: " .. output, vim.log.levels.WARN)
+    end
+  end,
+})
+
 map("n", "<leader>l", "<cmd>Lazy<CR>")
