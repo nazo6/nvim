@@ -4,7 +4,6 @@ if Args.feature.ai.copilot then
 end
 
 local source_priority = {
-  codecompanion = 10,
   copilot = 6,
   lazydev = 5,
   lsp = 4,
