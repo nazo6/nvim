@@ -25,7 +25,6 @@ return {
       },
       plugins = {
         nvim_tree = true,
-        tabby = true,
         close_windows = {
           match = {
             filetype = { "no-neck-pain", "OverseerList", "codecompanion" },

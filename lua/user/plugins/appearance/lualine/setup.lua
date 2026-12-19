@@ -83,15 +83,6 @@ local extensions = {
     },
   },
   {
-    filetypes = { "DiffviewFiles" },
-    winbar = {
-      lualine_a = { components.explorer_winbar },
-    },
-    inactive_winbar = {
-      lualine_a = { components.explorer_inactive_winbar },
-    },
-  },
-  {
     filetypes = { "no-neck-pain" },
     winbar = {},
     inactive_winbar = {},

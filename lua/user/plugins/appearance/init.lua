@@ -1,9 +1,5 @@
 return {
   {
-    "eandrju/cellular-automaton.nvim",
-    cmd = { "CellularAutomaton" },
-  },
-  {
     "OXY2DEV/helpview.nvim",
     ft = "help",
     submodules = false,

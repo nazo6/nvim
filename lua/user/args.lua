@@ -9,8 +9,6 @@ Args = {
       enabled = true,
       --- Enables copilot related plugins
       copilot = true,
-      --- Enabled sidekick.nvim plugin for copilot nes
-      sidekick = false,
     },
 
     --- Force enable osc52 clipboard. Useful in ssh environment.
@@ -20,9 +18,6 @@ Args = {
     denops = true,
 
     vscode = not not vim.g.vscode,
-
-    --- Enables rest.nvim plugin. This is gated because it has dependencies that fails sometime.
-    rest = false,
 
     --- Use resolved windows addreess instead of localhost for some config
     wsl_nat = false,

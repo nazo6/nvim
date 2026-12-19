@@ -60,14 +60,6 @@ return Args.feature.vscode and {}
     },
 
     {
-      "rest-nvim/rest.nvim",
-      ft = { "http" },
-      cmd = { "Rest" },
-      dependencies = { { "nvim-treesitter/nvim-treesitter" } },
-      enabled = Args.feature.rest,
-    },
-
-    {
       "f3fora/nvim-texlabconfig",
       config = function()
         require("texlabconfig").setup()
